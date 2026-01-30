@@ -1,0 +1,22 @@
+services:
+  api:
+    container_name: project_omega_api
+    build: backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/symfony
+    environment:
+      - DATABASE_URL=sqlite:///%kernel.project_dir%/var/data.db
+      - APP_ENV=dev
+      - CORS_ALLOW_ORIGIN=^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$
+    restart: unless-stopped
+
+  web:
+    container_name: project_omega_web
+    build: frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+    restart: unless-stopped
